@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE laptop SYSTEM "laptop.dtd">
+<laptop>
+    <manufacturer>Dell</manufacturer>
+    <model>XPS 13</model>
+    <specifications>
+        <processor>Intel Core i7</processor>
+        <ram>16GB</ram>
+        <storage>512GB SSD</storage>
+        <display>13.3" 4K</display>
+    </specifications>
+    <price>1499.99</price>
+</laptop>

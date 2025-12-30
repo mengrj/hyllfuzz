@@ -1,0 +1,26 @@
+diff --git a/Makefile.config b/Makefile.config
+index 7b05eae..55b7a37 100644
+--- a/Makefile.config
++++ b/Makefile.config
+@@ -1171,7 +1171,7 @@ CALCPAGER= less
+ #
+ #DEBUG= -O3
+ #DEBUG= -O3 -g
+-DEBUG= -O3 -g3
++DEBUG= -O0 -g
+ #DEBUG= -O3 -ipa
+ #DEBUG= -O3 -g3 -ipa
+ 
+diff --git a/Makefile.target b/Makefile.target
+index e4dd24e..6f6ef1d 100644
+--- a/Makefile.target
++++ b/Makefile.target
+@@ -134,7 +134,7 @@ WNO_LONG_LONG= -Wno-long-long
+ CCWERR=
+ CCOPT= ${DEBUG}
+ CCMISC=
+-LCC= gcc
++LCC= ${CCC}
+ CC= ${PURIFY} ${LCC} ${CCWERR}
+ 
+ endif	# ($(target),Linux)

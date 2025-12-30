@@ -1,0 +1,73 @@
+BEGIN TRANSACTION;
+
+CREATE TABLE users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    age INTEGER CHECK(age >= 0 AND age <= 120),
+    bio TEXT
+);
+
+CREATE TABLE orders (
+    id INTEGER PRIMARY KEY,
+    user_id INTEGER NOT NULL,
+    amount REAL NOT NULL CHECK(amount >= 0),
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+CREATE VIEW user_summary AS
+SELECT 
+    u.name,
+    COUNT(o.id) AS order_count,
+    COALESCE(SUM(o.amount), 0) AS total_spent
+FROM users u
+LEFT JOIN orders o ON u.id = o.user_id
+GROUP BY u.name;
+
+INSERT INTO users (name, age, bio) VALUES 
+('Alice', 25, 'Loves coding.'),
+('Bob', 30, 'Enjoys hiking.'),
+('Eve', 35, 'Security expert.');
+
+INSERT INTO orders (id, user_id, amount) VALUES 
+(1, 1, 100.50),
+(2, 2, 200.75),
+(3, 1, 50.25);
+
+CREATE TRIGGER update_user_bio 
+AFTER UPDATE ON users
+BEGIN
+    UPDATE users 
+    SET bio = 'Updated bio: ' || NEW.name || ' aged ' || NEW.age 
+    WHERE id = NEW.id;
+END;
+
+UPDATE users SET name = 'Alice Updated', age = 26 WHERE id = 1;
+
+WITH RECURSIVE user_hierarchy(id, name, depth) AS (
+    SELECT id, name, 0 
+    FROM users 
+    WHERE id = 1
+    UNION ALL
+    SELECT u.id, u.name, depth + 1 
+    FROM users u, user_hierarchy uh
+    WHERE u.id = uh.id + 1
+)
+SELECT * FROM user_hierarchy;
+
+INSERT INTO users (name, age, bio) 
+VALUES ('BoundaryUser', 120, 'Oldest user recorded.');
+
+
+SAVEPOINT before_delete;
+DELETE FROM users WHERE id = 2;
+ROLLBACK TO before_delete;
+
+SELECT id, length(name) FROM users;
+
+INSERT INTO users (name, age, bio) 
+VALUES ('Exploit'' OR 1=1 --', 0, 'SQL Injection Test');
+
+INSERT INTO users (name, age, bio)
+VALUES ('Anonymous', 50, NULL);
+
+COMMIT;

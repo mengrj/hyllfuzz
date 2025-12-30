@@ -1,0 +1,3 @@
+# Some issue due to the Git permission
+# git+ssh://git@github.com:GJDuck/SBFL.git#egg=tracer
+# git+ssh://git@github.com:GJDuck/AutoBug.git@data_flow#egg=slicer

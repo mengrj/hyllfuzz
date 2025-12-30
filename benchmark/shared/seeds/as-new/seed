@@ -1,0 +1,19 @@
+.section .data
+    message: .asciz "Hello, world!\n"
+
+.section .text
+    .global _start
+
+_start:
+    # Write the message to stdout
+    mov $1, %rax          # System call number for sys_write
+    mov $1, %rdi          # File descriptor for stdout
+    lea message(%rip), %rsi  # Address of the message to write
+    mov $13, %rdx         # Number of bytes to write
+    syscall               # Make the system call
+
+    # Exit the program
+    mov $60, %rax         # System call number for sys_exit
+    xor %rdi, %rdi        # Status code 0
+    syscall               # Make the system call
+
